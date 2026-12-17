@@ -4,883 +4,943 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>ELIAS SPIRIT – Chat mit Elias</title>
+<title>ELIAS SPIRIT | Persönlicher Chat</title>
 
 <style>
-:root {
-  --gold: #d7b56d;
-  --gold-light: #f2d99c;
-  --bg: #090909;
-  --panel: #151515;
-  --text: #f5f0e5;
-  --muted: #aaa18e;
-  --border: rgba(215,181,109,.27);
+:root{
+  --gold:#d8b66e;
+  --gold2:#f4dfad;
+  --bg:#080808;
+  --panel:#151515;
+  --panel2:#1d1b17;
+  --text:#f4efe4;
+  --muted:#a99f8c;
+  --line:rgba(216,182,110,.25);
+  --green:#9dc99c;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
+*{box-sizing:border-box}
+body{
+  margin:0;
   background:
-    radial-gradient(ellipse at top, rgba(151,111,42,.14), transparent 55%),
-    var(--bg);
-  color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+    radial-gradient(ellipse at 50% -10%,rgba(190,145,65,.19),transparent 55%),
+    #080808;
+  color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;
 }
-
-button { font: inherit; }
-
-.page {
-  width: min(920px, 94%);
-  margin: auto;
-  padding: 28px 0 45px;
+button{font:inherit}
+.page{width:min(850px,94%);margin:auto;padding:24px 0 35px}
+header{text-align:center;padding:15px 0 24px}
+.logo{
+  color:var(--gold);
+  font-size:clamp(27px,6vw,42px);
+  letter-spacing:6px;
+  font-weight:bold;
 }
-
-.top {
-  text-align: center;
-  padding: 22px 10px 28px;
+.tagline{
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  letter-spacing:2px;
+  font-size:11px;
+  margin-top:9px;
 }
-
-.logo {
-  color: var(--gold);
-  letter-spacing: 7px;
-  font-size: clamp(25px, 5vw, 39px);
-  font-weight: bold;
+.language{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:0 0 20px;
 }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 15px;
-  letter-spacing: 2px;
-  margin-top: 10px;
+.language button{
+  border:1px solid var(--line);
+  background:#151515;
+  color:var(--gold);
+  padding:10px 22px;
+  border-radius:30px;
+  cursor:pointer;
 }
-
-.language {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 12px 0 24px;
+.language button.active{
+  background:var(--gold);
+  color:#17120a;
 }
-
-.language button {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  padding: 10px 22px;
-  cursor: pointer;
+.card{
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:clamp(19px,5vw,37px);
+  box-shadow:0 18px 55px #0008;
 }
-
-.language button.active,
-.language button:hover {
-  background: var(--gold);
-  color: #17120a;
+.welcome{text-align:center}
+.welcome h1{
+  color:var(--gold2);
+  font-size:clamp(28px,5vw,38px);
+  margin:4px 0 15px;
 }
-
-.card {
-  background: linear-gradient(145deg, #191919, #101010);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: clamp(20px, 5vw, 42px);
-  box-shadow: 0 18px 55px rgba(0,0,0,.4);
+.welcome p{
+  color:#c9c0af;
+  line-height:1.9;
+  font-size:17px;
+  max-width:650px;
+  margin:0 auto 25px;
 }
-
-.intro {
-  text-align: center;
+.primary{
+  border:0;
+  border-radius:30px;
+  padding:14px 28px;
+  background:linear-gradient(135deg,#f3dfa9,#bc9149);
+  color:#19130a;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
+.primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px #d8b66e33}
+.hidden{display:none!important}
 
-.intro h1 {
-  color: var(--gold-light);
-  font-size: clamp(27px, 5vw, 38px);
-  margin: 0 0 17px;
+.chat-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#111;
+  margin-bottom:22px;
+  font-family:Arial,sans-serif;
 }
-
-.intro p {
-  color: #c9c0ad;
-  line-height: 1.8;
-  font-size: 17px;
-  max-width: 650px;
-  margin: 0 auto 25px;
+.person{
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
-
-.gold-button {
-  background: linear-gradient(135deg, #f0d99f, #bd9148);
-  color: #17120a;
-  border: 0;
-  border-radius: 30px;
-  padding: 14px 30px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .2s;
+.avatar{
+  width:38px;height:38px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  color:#17120a;
+  background:linear-gradient(135deg,#f3dfa9,#b88b43);
+  font-weight:bold;
 }
-
-.gold-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 25px rgba(215,181,109,.2);
+.person-name{font-weight:bold;color:var(--gold2);font-size:13px}
+.person-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.arrow{color:var(--gold);font-size:19px}
+.recipient{text-align:right}
+.recipient .person-name{color:#eee4d0}
+.online{
+  color:var(--green);
+  font-size:11px;
+  margin-top:4px;
 }
-
-.progress-area {
-  margin-bottom: 27px;
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:12px Arial,sans-serif;
+  margin-bottom:9px;
 }
-
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 10px;
+.progress{
+  height:5px;
+  background:#302b22;
+  border-radius:9px;
+  overflow:hidden;
+  margin-bottom:26px;
 }
-
-.progress {
-  height: 6px;
-  background: #302b22;
-  border-radius: 10px;
-  overflow: hidden;
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#a77b38,#f4dfad);
+  transition:width .4s;
 }
-
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #ad8240, #f2d99c);
-  transition: width .4s;
+.question-number{
+  color:var(--gold);
+  font:12px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-bottom:13px;
 }
-
-.question-number {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: 2px;
-  margin-bottom: 14px;
+.question{
+  color:var(--gold2);
+  font-size:clamp(22px,4.7vw,30px);
+  line-height:1.45;
+  margin:0 0 23px;
 }
-
-.question {
-  font-size: clamp(23px, 4vw, 31px);
-  line-height: 1.4;
-  color: var(--gold-light);
-  margin: 0 0 25px;
+.answers{display:grid;gap:11px}
+.answer{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:16px 18px;
+  border:1px solid #49402f;
+  border-radius:12px;
+  color:#eee6d6;
+  background:#201f1c;
+  line-height:1.55;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
 }
-
-.answers {
-  display: grid;
-  gap: 12px;
+.answer:hover{
+  border-color:var(--gold);
+  background:#2b261d;
+  transform:translateX(3px);
 }
-
-.answer {
-  background: #20201e;
-  border: 1px solid #49402f;
-  border-radius: 12px;
-  color: #eee6d6;
-  text-align: left;
-  padding: 17px 19px;
-  font-size: 16px;
-  line-height: 1.5;
-  cursor: pointer;
-  transition: .2s;
+.answer:disabled{opacity:.55;cursor:default;transform:none}
+.answer.selected{
+  border-color:var(--gold);
+  background:#342b1c;
+  color:var(--gold2);
 }
-
-.answer:hover {
-  border-color: var(--gold);
-  background: #29251d;
-  transform: translateX(3px);
+.thinking{
+  display:none;
+  margin-top:24px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#17150f;
+  animation:fade .35s ease;
 }
-
-.answer:disabled {
-  cursor: default;
-  opacity: .7;
+.thinking-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:13px;
 }
-
-.reply {
-  display: none;
-  margin-top: 25px;
-  padding: 22px;
-  border-left: 3px solid var(--gold);
-  background: rgba(215,181,109,.08);
-  border-radius: 8px;
-  animation: appear .5s ease;
+.thinking-avatar{
+  width:35px;height:35px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#f3dfa9,#bc9149);
+  color:#17120a;
+  font-weight:bold;
 }
-
-.reply-title {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
+.thinking-name{color:var(--gold2);font-size:14px}
+.thinking-status{
+  color:var(--muted);
+  font:11px Arial,sans-serif;
+  margin-top:4px;
 }
-
-.reply-text {
-  font-size: 18px;
-  line-height: 1.8;
-  color: #f2ead9;
+.dots{display:flex;gap:5px;margin-left:auto}
+.dots span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  animation:bounce .8s infinite alternate;
 }
-
-.next-area {
-  display: none;
-  margin-top: 22px;
-  text-align: center;
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+.thinking-message{
+  color:#d7cdbb;
+  font-size:16px;
+  line-height:1.7;
+  min-height:28px;
 }
-
-.typing {
-  color: var(--gold-light);
-  font-size: 20px;
-  margin-bottom: 18px;
-  animation: pulse 1.2s infinite;
+.reply{
+  display:none;
+  margin-top:23px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:linear-gradient(135deg,#211d14,#151515);
+  animation:fade .5s ease;
 }
-
-.final-title {
-  text-align: center;
-  color: var(--gold-light);
-  font-size: clamp(26px, 5vw, 35px);
-  margin: 0 0 20px;
+.reply-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--gold);
+  font:12px Arial,sans-serif;
+  letter-spacing:1px;
+  margin-bottom:14px;
 }
-
-.final-text {
-  white-space: pre-line;
-  color: #e8dfce;
-  font-size: 18px;
-  line-height: 1.95;
+.reply-icon{
+  width:28px;height:28px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;place-items:center;
 }
-
-.final-signature {
-  text-align: center;
-  color: var(--gold);
-  font-size: 21px;
-  margin-top: 28px;
-  letter-spacing: 3px;
+.reply-text{
+  font-size:18px;
+  line-height:1.85;
+  color:#f1e8d8;
+  white-space:pre-line;
 }
-
-.restart {
-  display: block;
-  margin: 28px auto 0;
+.next-wrap{text-align:center;margin-top:22px;display:none}
+.next-wrap .primary{min-width:190px}
+.result-title{
+  color:var(--gold2);
+  text-align:center;
+  font-size:clamp(26px,5vw,36px);
+  margin:8px 0 20px;
 }
-
-.hidden { display: none !important; }
-
-footer {
-  text-align: center;
-  color: #8d826e;
-  padding: 28px 10px 0;
-  line-height: 1.8;
-  font-size: 14px;
+.result-intro{
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:25px;
 }
-
-.arabic {
-  direction: rtl;
-  text-align: right;
-  font-family: Tahoma, Arial, sans-serif;
+.summary{
+  background:#17150f;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+  font-size:17px;
+  line-height:1.9;
+  white-space:pre-line;
 }
-
-.arabic .answer { text-align: right; }
-.arabic .reply { border-left: 0; border-right: 3px solid var(--gold); }
-.arabic .question-number { letter-spacing: 0; }
-.arabic .logo { letter-spacing: 3px; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.summary-section{
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:1px;
+  font-family:Arial,sans-serif;
+  margin:20px 0 6px;
 }
-
-@keyframes pulse {
-  0%,100% { opacity: .45; }
-  50% { opacity: 1; }
+.summary-section:first-child{margin-top:0}
+.summary-ending{
+  border-top:1px solid var(--line);
+  margin-top:22px;
+  padding-top:20px;
+  color:var(--gold2);
 }
-
-@media(max-width:600px) {
-  .page { width: 94%; padding-top: 12px; }
-  .card { padding: 22px 17px; }
-  .answer { padding: 15px; }
+.signature{
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:19px;
+  margin:26px 0;
+}
+footer{
+  text-align:center;
+  color:#8d826e;
+  font-size:13px;
+  line-height:1.9;
+  padding:25px 0 0;
+}
+.arabic{
+  direction:rtl;
+  text-align:right;
+  font-family:Tahoma,Arial,sans-serif;
+}
+.arabic .logo{letter-spacing:2px}
+.arabic .answer{text-align:right}
+.arabic .recipient{text-align:left}
+.arabic .reply-header{letter-spacing:0}
+.arabic .dots{margin-left:0;margin-right:auto}
+.arabic .thinking-avatar{font-size:17px}
+.arabic .reply{border-right:2px solid var(--gold)}
+.arabic .summary{text-align:right}
+@keyframes bounce{to{transform:translateY(-5px);opacity:.4}}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+  .page{width:94%;padding-top:12px}
+  .card{padding:18px 15px}
+  .chat-head{padding:11px}
+  .person-name{font-size:12px}
+  .answer{padding:15px}
+  .reply{padding:17px}
 }
 </style>
 </head>
 
 <body>
 <div class="page" id="page">
+<header>
+  <div class="logo">ELIAS SPIRIT</div>
+  <div class="tagline" id="tagline">DEIN PERSÖNLICHES GESPRÄCH</div>
+</header>
 
-  <header class="top">
-    <div class="logo">ELIAS SPIRIT</div>
-    <div class="subtitle" id="subtitle">EIN PERSÖNLICHES GESPRÄCH MIT ELIAS</div>
-  </header>
+<div class="language">
+  <button id="deBtn" class="active" onclick="setLanguage('de')">Deutsch</button>
+  <button id="arBtn" onclick="setLanguage('ar')">العربية</button>
+</div>
 
-  <div class="language">
-    <button id="deBtn" class="active" onclick="setLanguage('de')">Deutsch</button>
-    <button id="arBtn" onclick="setLanguage('ar')">العربية</button>
+<main class="card">
+<section class="welcome" id="welcome">
+  <h1 id="welcomeTitle">Ein Gespräch mit Elias</h1>
+  <p id="welcomeText">
+    Willkommen bei ELIAS SPIRIT. Manchmal braucht man einen Moment,
+    um seine Gedanken auszusprechen und eine neue Perspektive zu finden.
+    Beantworte fünf Fragen. Elias liest deine Antworten und sucht nach
+    einer passenden Möglichkeit, dir Orientierung zu geben.
+  </p>
+  <button class="primary" id="startButton" onclick="startChat()">Gespräch beginnen</button>
+</section>
+
+<section id="chat" class="hidden">
+  <div class="chat-head">
+    <div class="person">
+      <div class="avatar">E</div>
+      <div>
+        <div class="person-name">ELIAS SPIRIT</div>
+        <div class="person-sub" id="eliasSub">Dein Gesprächspartner</div>
+      </div>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="recipient">
+      <div class="person-name" id="recipientName">FÜR DICH</div>
+      <div class="online" id="onlineText">● Gespräch aktiv</div>
+    </div>
   </div>
 
-  <main class="card">
-    <section id="welcome" class="intro">
-      <h1 id="welcomeTitle">Chat mit Elias</h1>
-      <p id="welcomeText">
-        Manchmal gibt es Gedanken und Fragen, die man nicht für sich behalten möchte.
-        Beginne dein Gespräch mit Elias. Beantworte fünf Fragen durch einfaches Anklicken
-        und erhalte nach jeder Antwort eine persönliche Botschaft.
-      </p>
-      <button class="gold-button" id="startBtn" onclick="startChat()">
-        Gespräch beginnen
-      </button>
-    </section>
+  <div class="progress-label">
+    <span id="progressLabel">Dein Gespräch</span>
+    <span id="counter">1 / 5</span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
 
-    <section id="chat" class="hidden">
-      <div class="progress-area">
-        <div class="progress-label">
-          <span id="progressLabel">Dein Gespräch</span>
-          <span id="progressCount">1 / 5</span>
-        </div>
-        <div class="progress">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+  <div class="question-number" id="questionNumber">FRAGE 1 VON 5</div>
+  <h2 class="question" id="question"></h2>
+  <div class="answers" id="answers"></div>
+
+  <div class="thinking" id="thinking">
+    <div class="thinking-top">
+      <div class="thinking-avatar">E</div>
+      <div>
+        <div class="thinking-name">ELIAS SPIRIT</div>
+        <div class="thinking-status" id="thinkingStatus">Antwort wird vorbereitet</div>
       </div>
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="thinking-message" id="thinkingMessage"></div>
+  </div>
 
-      <div class="question-number" id="questionNumber">FRAGE 1 VON 5</div>
-      <h2 class="question" id="question"></h2>
-      <div class="answers" id="answers"></div>
+  <div class="reply" id="reply">
+    <div class="reply-header">
+      <span class="reply-icon">E</span>
+      <span id="replyHeader">ELIAS SPIRIT · SEINE ANTWORT AN DICH</span>
+    </div>
+    <div class="reply-text" id="replyText"></div>
+  </div>
 
-      <div class="reply" id="reply">
-        <div class="reply-title" id="replyTitle">ELIAS SCHREIBT …</div>
-        <div class="reply-text" id="replyText"></div>
+  <div class="next-wrap" id="nextWrap">
+    <button class="primary" id="nextButton" onclick="nextStep()">Nächste Frage</button>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <h2 class="result-title" id="resultTitle">Deine persönliche Antwort</h2>
+  <div class="result-intro" id="resultIntro">
+    Elias hat deine fünf Antworten berücksichtigt.
+  </div>
+  <div class="chat-head">
+    <div class="person">
+      <div class="avatar">E</div>
+      <div>
+        <div class="person-name">ELIAS SPIRIT</div>
+        <div class="person-sub" id="finalSub">Deine persönliche Nachricht</div>
       </div>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="recipient">
+      <div class="person-name" id="finalRecipient">FÜR DICH</div>
+      <div class="online" id="finalOnline">● Antwort bereit</div>
+    </div>
+  </div>
+  <div class="summary" id="summary"></div>
+  <div class="signature">ELIAS SPIRIT</div>
+  <div style="text-align:center">
+    <button class="primary" id="againButton" onclick="startChat()">Neues Gespräch beginnen</button>
+  </div>
+</section>
+</main>
 
-      <div class="next-area" id="nextArea">
-        <div class="typing" id="typing">Elias schreibt …</div>
-        <button class="gold-button" id="nextBtn" onclick="nextStep()">
-          Nächste Frage
-        </button>
-      </div>
-    </section>
-
-    <section id="result" class="hidden">
-      <h2 class="final-title" id="finalTitle">Deine Antwort von Elias</h2>
-      <div class="final-text" id="finalText"></div>
-      <div class="final-signature">ELIAS SPIRIT</div>
-      <button class="gold-button restart" id="restartBtn" onclick="startChat()">
-        Neues Gespräch beginnen
-      </button>
-    </section>
-  </main>
-
-  <footer>
-    <div>Inspiration · إلهام</div>
-    <div id="footerText">Manchmal trifft die Eingebung nicht sofort.</div>
-    <div id="footerArabic" dir="rtl">أوقات الإلهام ما بيجي فوراً.</div>
-  </footer>
+<footer>
+  <div>Inspiration · إلهام</div>
+  <div id="footerDE">Manchmal trifft die Eingebung nicht sofort.</div>
+  <div id="footerAR" dir="rtl">أوقات الإلهام ما بيجي فوراً.</div>
+</footer>
 </div>
 
 <script>
-const DATA = {
-de: {
-  subtitle: "EIN PERSÖNLICHES GESPRÄCH MIT ELIAS",
-  welcomeTitle: "Chat mit Elias",
-  welcomeText: "Manchmal gibt es Gedanken und Fragen, die man nicht für sich behalten möchte. Beginne dein Gespräch mit Elias. Beantworte fünf Fragen durch einfaches Anklicken und erhalte nach jeder Antwort eine persönliche Botschaft.",
-  start: "Gespräch beginnen",
-  progress: "Dein Gespräch",
-  question: "FRAGE",
-  of: "VON",
-  replyTitle: "ELIAS SCHREIBT …",
-  typing: "Elias schreibt …",
-  next: "Nächste Frage",
-  finish: "Antwort ansehen",
-  finalTitle: "Deine Antwort von Elias",
-  restart: "Neues Gespräch beginnen",
-  footer: "Manchmal trifft die Eingebung nicht sofort.",
-  questions: [
-    [
-      "Was möchtest du Elias über deine derzeitige Situation erzählen?",
-      "Welcher Gedanke beschäftigt dich in letzter Zeit besonders?",
-      "Was liegt dir schon länger auf dem Herzen?",
-      "Mit welchem Anliegen kommst du heute zu Elias?",
-      "Was möchtest du Elias gerne anvertrauen?",
-      "Gibt es etwas, das du bisher niemandem erzählen konntest?",
-      "Was würdest du Elias gerne als Erstes über dich erzählen?",
-      "Welche Situation möchtest du mit Elias besprechen?",
-      "Was möchtest du in diesem Gespräch endlich aussprechen?",
-      "Was ist der wichtigste Grund, warum du heute hier bist?",
-      "Welches Thema möchtest du Elias näher beschreiben?",
-      "Was möchtest du nicht länger mit dir allein ausmachen?"
-    ],
-    [
-      "Was möchtest du Elias zu dieser Situation fragen?",
-      "Welche Antwort suchst du gerade am meisten?",
-      "Was würdest du gerne besser verstehen?",
-      "Welche Frage beschäftigt dich immer wieder?",
-      "Was möchtest du über deine persönliche Lage erfahren?",
-      "Welche Unsicherheit möchtest du mit Elias besprechen?",
-      "Was möchtest du gerne aus einer anderen Perspektive betrachten?",
-      "Welche Frage hast du bisher nicht auszusprechen gewagt?",
-      "Was sollte Elias deiner Meinung nach über deine Lage wissen?",
-      "Welche Antwort könnte dir gerade besonders helfen?",
-      "Was möchtest du in Bezug auf deine Situation klären?",
-      "Welche Frage möchtest du Elias ganz offen stellen?"
-    ],
-    [
-      "Was ist für dich in dieser Angelegenheit am schwierigsten?",
-      "Was macht dir bei deiner Situation die meisten Gedanken?",
-      "Was fällt dir momentan besonders schwer?",
-      "Was verstehst du an deinem Gegenüber nicht?",
-      "Was bereitet dir die größte Unsicherheit?",
-      "Was würdest du gerne ändern, weißt aber noch nicht wie?",
-      "Was hält dich im Moment am meisten zurück?",
-      "Welche Seite deiner Situation wird oft übersehen?",
-      "Was wünschst du dir, dass andere verstehen?",
-      "Was beschäftigt dich, wenn du allein bist?",
-      "Was möchtest du nicht länger verdrängen?",
-      "Was ist für dich gerade die größte offene Frage?"
-    ],
-    [
-      "Was wünschst du dir von Elias' Einschätzung?",
-      "Welche Art von Antwort würde dir guttun?",
-      "Was erhoffst du dir von diesem Gespräch?",
-      "Was möchtest du nach diesem Gespräch klarer sehen?",
-      "Welche Perspektive fehlt dir gerade?",
-      "Was wäre für dich eine hilfreiche Orientierung?",
-      "Wobei wünschst du dir eine ehrliche Einschätzung?",
-      "Was möchtest du gerne mit mehr Ruhe betrachten?",
-      "Was sollte in Elias' Antwort unbedingt vorkommen?",
-      "Was wäre für dich ein guter nächster Gedanke?",
-      "Welche Unterstützung suchst du in diesem Moment?",
-      "Was möchtest du aus diesem Gespräch mitnehmen?"
-    ],
-    [
-      "Gibt es noch etwas, das Elias am Ende wissen sollte?",
-      "Was möchtest du Elias zum Abschluss mitgeben?",
-      "Was soll in deiner abschließenden Antwort besonders berücksichtigt werden?",
-      "Welcher Gedanke soll bei Elias nicht untergehen?",
-      "Was möchtest du für dich aus diesem Gespräch festhalten?",
-      "Was wäre dir wichtig, bevor du dieses Gespräch beendest?",
-      "Was möchtest du Elias noch über deine Gefühle sagen?",
-      "Was soll Elias bei seiner Antwort besonders verstehen?",
-      "Was möchtest du jetzt am liebsten hören?",
-      "Was möchtest du dir selbst nach diesem Gespräch sagen?",
-      "Welche Hoffnung möchtest du mit Elias teilen?",
-      "Was ist dir für den weiteren Weg besonders wichtig?"
-    ]
+const translations = {
+de:{
+ tagline:"DEIN PERSÖNLICHES GESPRÄCH",
+ welcomeTitle:"Ein Gespräch mit Elias",
+ welcomeText:"Willkommen bei ELIAS SPIRIT. Manchmal braucht man einen Moment, um seine Gedanken auszusprechen und eine neue Perspektive zu finden. Beantworte fünf Fragen. Elias liest deine Antworten und sucht nach einer passenden Möglichkeit, dir Orientierung zu geben.",
+ start:"Gespräch beginnen",
+ eliasSub:"Dein Gesprächspartner",
+ recipient:"FÜR DICH",
+ online:"● Gespräch aktiv",
+ progress:"Dein Gespräch",
+ question:"FRAGE",
+ of:"VON",
+ replyHeader:"ELIAS SPIRIT · SEINE ANTWORT AN DICH",
+ thinkingStatus:"Elias beschäftigt sich mit deiner Antwort",
+ next:"Nächste Frage",
+ finish:"Abschlussantwort lesen",
+ resultTitle:"Deine persönliche Antwort",
+ resultIntro:"Deine fünf Antworten wurden in dieser Nachricht berücksichtigt.",
+ finalSub:"Deine persönliche Nachricht",
+ finalOnline:"● Antwort bereit",
+ again:"Neues Gespräch beginnen",
+ footer:"Manchmal trifft die Eingebung nicht sofort.",
+ thinking:[
+  "Elias liest deine Antwort aufmerksam …",
+  "Elias denkt über deine persönliche Situation nach …",
+  "Elias sucht nach einer passenden Möglichkeit für dich …"
+ ],
+ questions:[
+  [
+   "Was möchtest du Elias über deine derzeitige Situation erzählen?",
+   "Welches persönliche Anliegen möchtest du heute mit Elias besprechen?",
+   "Was beschäftigt dich in letzter Zeit besonders?",
+   "Gibt es einen Menschen oder eine Situation, über die du Elias etwas erzählen möchtest?",
+   "Was liegt dir schon länger auf dem Herzen?",
+   "Welche Veränderung in deinem Leben beschäftigt dich gerade?"
   ],
-  answers: [
-    [
-      ["Es geht um meine persönliche Situation.", "Ich möchte über einen Menschen sprechen.", "Ich habe eine wichtige Entscheidung vor mir.", "Ich möchte etwas erzählen, das mich belastet."],
-      ["Ich denke viel über meine Zukunft nach.", "Eine bestimmte Person geht mir nicht aus dem Kopf.", "Ich frage mich, ob ich richtig handle.", "Ich suche nach Klarheit und innerer Ruhe."],
-      ["Ich habe etwas auf dem Herzen.", "Es geht um Vertrauen und Ehrlichkeit.", "Ich fühle mich mit einer Sache allein.", "Ich möchte endlich darüber sprechen."],
-      ["Ich brauche eine Einschätzung.", "Ich möchte eine persönliche Frage stellen.", "Ich möchte meine Gedanken ordnen.", "Ich suche einen neuen Blickwinkel."],
-      ["Es geht um etwas sehr Persönliches.", "Ich möchte über meine Gefühle sprechen.", "Ich habe eine Frage zu einem Menschen.", "Ich möchte offen und ehrlich sein."]
-    ],
-    [
-      ["Ich möchte wissen, wie ich die Lage einschätzen kann.", "Ich suche eine klare Orientierung.", "Ich möchte verschiedene Möglichkeiten verstehen.", "Ich wünsche mir einen ruhigen Blick auf die Sache."],
-      ["Ich möchte verstehen, warum mich das so beschäftigt.", "Ich suche eine ehrliche Einschätzung.", "Ich möchte meine Zweifel besser einordnen.", "Ich wünsche mir einen neuen Gedanken."],
-      ["Ich möchte die Hintergründe besser verstehen.", "Ich suche Klarheit über meine nächsten Schritte.", "Ich möchte meine Gefühle einordnen.", "Ich möchte die Situation von außen betrachten."],
-      ["Ich möchte eine offene Einschätzung.", "Ich möchte wissen, was ich übersehen könnte.", "Ich möchte eine andere Perspektive.", "Ich möchte meine Frage besser verstehen."],
-      ["Ich möchte eine Orientierung.", "Ich möchte meine Gedanken sortieren.", "Ich suche eine ehrliche Antwort.", "Ich möchte wissen, worauf ich achten sollte."]
-    ],
-    [
-      ["Die Ungewissheit ist schwierig.", "Ich weiß nicht, wem ich vertrauen kann.", "Ich habe Angst vor einer falschen Entscheidung.", "Ich fühle mich nicht richtig verstanden."],
-      ["Ich mache mir viele Gedanken.", "Ich bekomme keine klare Antwort.", "Ich habe das Gefühl, festzustecken.", "Ich weiß nicht, wie es weitergehen soll."],
-      ["Ich kann die Situation schwer einschätzen.", "Ich vermisse Klarheit.", "Ich habe viele offene Fragen.", "Ich möchte endlich etwas verändern."],
-      ["Es sind die unausgesprochenen Dinge.", "Das Verhalten eines Menschen beschäftigt mich.", "Ich kann meine Gefühle schwer erklären.", "Ich weiß nicht, was ich erwarten soll."],
-      ["Ich habe Zweifel.", "Ich möchte nichts überstürzen.", "Ich fühle mich innerlich unruhig.", "Ich suche nach einer ehrlichen Richtung."]
-    ],
-    [
-      ["Eine ehrliche und klare Einschätzung.", "Eine ruhige und verständnisvolle Antwort.", "Eine neue Perspektive.", "Ein Gedanke, über den ich nachdenken kann."],
-      ["Ich möchte mich besser verstehen.", "Ich möchte meine Lage besser einschätzen.", "Ich möchte meine Frage klarer sehen.", "Ich möchte wieder mehr Vertrauen finden."],
-      ["Ich wünsche mir Klarheit.", "Ich möchte offen über alles nachdenken.", "Ich suche eine neue Sichtweise.", "Ich möchte meine Gedanken ordnen."],
-      ["Eine verständliche Antwort.", "Eine ehrliche Betrachtung.", "Eine hilfreiche Orientierung.", "Ein wenig Zuversicht."]
-    ],
-    [
-      ["Mir ist Ehrlichkeit besonders wichtig.", "Ich möchte meine Gefühle nicht ignorieren.", "Ich wünsche mir Klarheit für meinen Weg.", "Ich möchte die Sache in Ruhe angehen."],
-      ["Ich möchte eine Antwort, die meine Situation berücksichtigt.", "Ich möchte mich verstanden fühlen.", "Ich möchte neue Gedanken mitnehmen.", "Ich möchte offen bleiben."],
-      ["Meine persönliche Lage ist mir wichtig.", "Ich möchte nichts erzwingen.", "Ich möchte auf mich selbst achten.", "Ich hoffe auf mehr innere Ruhe."],
-      ["Ich möchte mit einem klareren Kopf weitergehen.", "Ich möchte mir Zeit geben.", "Ich möchte ehrlich zu mir sein.", "Ich möchte den nächsten Schritt bewusst wählen."]
-    ]
+  [
+   "Welche Frage möchtest du Elias zu deinem Anliegen stellen?",
+   "Was möchtest du über diese Situation besser verstehen?",
+   "Welche Antwort suchst du gerade?",
+   "Was würdest du gerne über die andere Person oder ihre Haltung wissen?",
+   "Welche Entscheidung möchtest du besser einschätzen?",
+   "Was ist die wichtigste Frage, die du bisher nicht klären konntest?"
   ],
-  short: [
-    [
-      "Danke, dass du das mit Elias teilst. Es ist wichtig, die eigene Situation ehrlich auszusprechen.",
-      "Ich verstehe, dass dieser Gedanke Raum in deinem Leben einnimmt. Nimm dir Zeit, ihn in Ruhe anzusehen.",
-      "Manchmal beginnt Klarheit damit, dass man ausspricht, was einen wirklich beschäftigt.",
-      "Du musst nicht alles auf einmal lösen. Es ist gut, dass du deine Gedanken ernst nimmst."
-    ],
-    [
-      "Deine Frage verdient Aufmerksamkeit. Versuche, nicht nur nach einer schnellen, sondern nach einer stimmigen Antwort zu suchen.",
-      "Es ist verständlich, dass du Klarheit möchtest. Betrachte auch das, was du bereits weißt.",
-      "Eine neue Perspektive kann helfen, die eigene Frage besser zu verstehen.",
-      "Gib dir die Erlaubnis, Fragen zu stellen. Das ist ein wichtiger Teil deiner Orientierung."
-    ],
-    [
-      "Das klingt nach etwas, das dich innerlich beschäftigt. Sei geduldig mit dir selbst.",
-      "Es ist nicht immer leicht, mit Unsicherheit umzugehen. Du darfst dir Zeit nehmen.",
-      "Manchmal hilft es, zwischen dem zu unterscheiden, was du weißt, und dem, was du befürchtest.",
-      "Du musst deine Gefühle nicht wegschieben. Versuche, sie aufmerksam wahrzunehmen."
-    ],
-    [
-      "Eine ehrliche Betrachtung ist oft hilfreicher als eine schnelle Entscheidung.",
-      "Nimm aus diesem Gespräch vor allem den Gedanken mit, der sich für dich stimmig anfühlt.",
-      "Du darfst unterschiedliche Möglichkeiten prüfen, bevor du deinen Weg wählst.",
-      "Es ist gut, wenn du dir selbst mit Ruhe und Offenheit begegnest."
-    ],
-    [
-      "Danke für deine Offenheit. Deine letzten Gedanken gehören genauso zu deiner Geschichte wie die ersten.",
-      "Vergiss nicht, dass auch deine eigenen Bedürfnisse wichtig sind.",
-      "Du darfst deinen Weg Schritt für Schritt gehen, ohne alles heute entscheiden zu müssen.",
-      "Nimm dir Zeit für das, was dir wirklich wichtig ist."
-    ]
+  [
+   "Was macht dir bei dieser Angelegenheit am meisten zu schaffen?",
+   "Was ist für dich im Moment am schwierigsten?",
+   "Welche Unsicherheit möchtest du überwinden?",
+   "Was vermisst du in deiner derzeitigen Situation?",
+   "Was möchtest du nicht länger so erleben?",
+   "Was hält dich davon ab, einen Schritt nach vorne zu machen?"
   ],
-  summaryOpen: [
-    "Danke, dass du Elias einen Einblick in deine Gedanken gegeben hast. Aus deinen fünf Antworten wird deutlich, dass dich dieses Anliegen wirklich beschäftigt.",
-    "In unserem Gespräch hast du verschiedene Seiten deiner persönlichen Situation angesprochen. Es ist wertvoll, dass du dir die Zeit genommen hast, deine Gedanken zu ordnen.",
-    "Deine Antworten zeigen, dass du nicht einfach irgendeine schnelle Antwort suchst, sondern deine Situation besser verstehen möchtest.",
-    "Du hast in diesem Gespräch offen beschrieben, was dich bewegt, welche Fragen du hast und welche Orientierung du dir wünschst."
+  [
+   "Was wünschst du dir von Elias' Einschätzung?",
+   "Welche Unterstützung würde dir jetzt am meisten helfen?",
+   "Was möchtest du nach diesem Gespräch klarer sehen?",
+   "Welche Möglichkeit möchtest du gerne in Betracht ziehen?",
+   "Was wäre für dich eine gute Entwicklung?",
+   "Welche Art von Orientierung suchst du?"
   ],
-  summaryMiddle: [
-    "Besonders wichtig scheint zu sein, dass du deine Situation nicht nur aus einem einzigen Blickwinkel betrachten möchtest. Versuche, Fakten, Gefühle und Erwartungen voneinander zu unterscheiden.",
-    "Vielleicht hilft dir ein ruhiger Moment, in dem du dir selbst die Frage stellst, was du wirklich brauchst und was du nur aus Sorge erwartest.",
-    "Achte darauf, was dir guttut und was dich immer wieder in Unsicherheit bringt. Deine eigenen Grenzen und Bedürfnisse verdienen Respekt.",
-    "Du musst nicht sofort eine endgültige Antwort finden. Manchmal wird ein nächster Schritt erst dann sichtbar, wenn man sich selbst etwas Zeit gibt."
-  ],
-  summaryEnd: [
-    "Elias möchte dir einen Gedanken mitgeben: Bleib ehrlich zu dir selbst. Höre auf deine Gefühle, aber gib auch deinem Verstand Raum. Triff wichtige Entscheidungen nicht aus Angst oder unter Druck. Schritt für Schritt kannst du mehr Klarheit gewinnen.",
-    "Nimm dieses Gespräch als Anlass, deine Situation mit etwas Abstand zu betrachten. Du bist nicht verpflichtet, alles sofort zu klären. Achte auf deine Würde, deine Grenzen und das, was dir wirklich wichtig ist.",
-    "Manchmal ist der erste Schritt nicht, eine endgültige Antwort zu finden, sondern die richtige Frage zu erkennen. Gib dir Zeit, bleib aufmerksam und verliere dabei deine eigenen Bedürfnisse nicht aus den Augen.",
-    "Du darfst hoffen und gleichzeitig realistisch bleiben. Schau auf das, was Menschen tatsächlich tun, nicht nur auf das, was du dir von ihnen wünschst. Deine nächsten Schritte sollen zu dir und deiner Situation passen."
+  [
+   "Was soll Elias bei seiner abschließenden Antwort besonders berücksichtigen?",
+   "Was möchtest du Elias zum Schluss noch mitteilen?",
+   "Was ist dir für deinen weiteren Weg am wichtigsten?",
+   "Welcher Wunsch liegt dir besonders am Herzen?",
+   "Was möchtest du nach diesem Gespräch für dich mitnehmen?",
+   "Was sollte Elias unbedingt verstehen, bevor er dir antwortet?"
   ]
+ ],
+ options:[
+  [
+   ["Es geht um meine Gefühle und meine persönliche Situation.","Ich möchte über einen bestimmten Menschen sprechen.","Ich stehe vor einer wichtigen Entscheidung.","Ich mache mir Gedanken über meine Zukunft."],
+   ["Ich habe eine private Angelegenheit.","Es geht um eine Beziehung oder Bekanntschaft.","Ich möchte über Familie sprechen.","Ich brauche Orientierung in einer schwierigen Phase."],
+   ["Ein Gedanke lässt mich nicht los.","Ich warte auf eine Veränderung.","Ich fühle mich nicht richtig verstanden.","Ich möchte etwas in meinem Leben verändern."],
+   ["Das Verhalten eines Menschen beschäftigt mich.","Ich möchte eine persönliche Frage klären.","Ich habe Zweifel und Unsicherheiten.","Ich möchte meine Situation besser verstehen."]
+  ],
+  [
+   ["Ich möchte wissen, wie ich die Situation einschätzen soll.","Ich suche eine ehrliche Perspektive.","Ich möchte die Hintergründe besser verstehen.","Ich brauche Klarheit für meine nächsten Schritte."],
+   ["Ich möchte wissen, worauf ich achten sollte.","Ich möchte meine Zweifel besser einordnen.","Ich möchte verschiedene Möglichkeiten verstehen.","Ich möchte eine offene Einschätzung."],
+   ["Ich frage mich, wie es weitergehen kann.","Ich möchte wissen, was ich selbst tun kann.","Ich möchte meine Erwartungen überprüfen.","Ich möchte die Lage realistischer sehen."]
+  ],
+  [
+   ["Die Ungewissheit belastet mich.","Ich weiß nicht, wem ich vertrauen kann.","Ich habe Angst, eine falsche Entscheidung zu treffen.","Ich fühle mich mit meinen Gedanken allein."],
+   ["Ich bekomme keine klare Antwort.","Ich habe das Gefühl, festzustecken.","Ich denke zu viel über alles nach.","Ich weiß nicht, was ich erwarten soll."],
+   ["Ich vermisse Ehrlichkeit.","Ich habe Angst vor Enttäuschung.","Ich möchte nicht wieder verletzt werden.","Ich möchte endlich Ruhe finden."]
+  ],
+  [
+   ["Eine ehrliche und klare Einschätzung.","Eine ruhige und verständnisvolle Antwort.","Eine neue Perspektive.","Konkrete Gedanken für meinen nächsten Schritt."],
+   ["Ich möchte mich selbst besser verstehen.","Ich möchte wieder mehr Vertrauen finden.","Ich wünsche mir Orientierung.","Ich möchte meine Gedanken ordnen."],
+   ["Ich brauche Mut für eine Entscheidung.","Ich möchte eine schwierige Lage besser einschätzen.","Ich wünsche mir mehr Zuversicht.","Ich möchte wissen, worauf ich achten soll."]
+  ],
+  [
+   ["Ehrlichkeit ist mir besonders wichtig.","Ich möchte meine Gefühle ernst nehmen.","Ich wünsche mir Klarheit und Ruhe.","Ich möchte nichts überstürzen."],
+   ["Ich möchte auf mich selbst achten.","Ich möchte mit einem klaren Kopf weitergehen.","Ich möchte meine Grenzen respektieren.","Ich möchte offen für neue Möglichkeiten bleiben."],
+   ["Ich möchte eine gute Entscheidung treffen.","Ich möchte mich nicht von Angst leiten lassen.","Ich wünsche mir einen positiven Neuanfang.","Ich möchte Schritt für Schritt weitergehen."]
+  ]
+ ],
+ advice:[
+  [
+   "Du hast gerade etwas Wichtiges angesprochen. Versuche, deine Situation nicht kleiner zu machen, als sie für dich ist. Deine Gefühle verdienen Aufmerksamkeit. Gleichzeitig hilft es, die tatsächlichen Umstände ruhig anzusehen, damit du nicht nur aus einem Moment der Sorge heraus handelst.",
+   "Wenn ein Mensch oder eine persönliche Angelegenheit deine Gedanken beschäftigt, achte nicht nur auf Worte. Beobachte auch, ob Verhalten und Versprechen zusammenpassen. Das kann dir helfen, deine Lage klarer einzuschätzen.",
+   "Eine Entscheidung muss nicht über Nacht getroffen werden. Schreib für dich auf, welche Möglichkeiten du hast und welche Folgen sie haben könnten. So kannst du mit mehr Ruhe und Selbstvertrauen entscheiden.",
+   "Wenn du viel über die Zukunft nachdenkst, versuche, den Blick auch auf das zu richten, was du heute beeinflussen kannst. Kleine bewusste Schritte geben oft mehr Halt als das Warten auf eine perfekte Antwort."
+  ],
+  [
+   "Deine Frage zeigt, dass du nicht einfach irgendetwas hören möchtest. Du suchst eine Antwort, die zu deiner wirklichen Situation passt. Dafür ist es wichtig, zwischen dem zu unterscheiden, was du sicher weißt, und dem, was du vermutest. Diese Unterscheidung kann dir viel Klarheit geben.",
+   "Eine ehrliche Einschätzung beginnt damit, dass du alle Seiten betrachtest. Frage dich: Welche Informationen fehlen mir noch? Was kann ich selbst beeinflussen? Und was liegt außerhalb meiner Kontrolle? So findest du einen realistischen nächsten Schritt.",
+   "Du darfst eine Frage mehrmals betrachten, bevor du dich entscheidest. Manchmal verändert sich die eigene Sicht, wenn man etwas Abstand gewinnt. Lass dich nicht unter Druck setzen, nur damit eine Unsicherheit schnell verschwindet.",
+   "Wenn es um einen anderen Menschen geht, versuche nicht, seine Gedanken allein aus Vermutungen zu erraten. Ein offenes Gespräch und das tatsächliche Verhalten sagen oft mehr als endloses Grübeln."
+  ],
+  [
+   "Es ist anstrengend, wenn eine Situation keine klare Richtung zeigt. Aber Unsicherheit bedeutet nicht, dass du keine Möglichkeiten hast. Fang bei dem an, was du selbst bestimmen kannst: deine Grenzen, deine Entscheidungen und die Menschen, denen du Vertrauen schenkst.",
+   "Wenn du Angst vor einer Enttäuschung hast, darfst du vorsichtig sein. Achte darauf, ob du dich in einer Situation respektiert und ernst genommen fühlst. Du musst nicht alles akzeptieren, nur um jemanden oder etwas nicht zu verlieren.",
+   "Wenn deine Gedanken immer wieder kreisen, kann eine kleine Pause helfen. Sprich mit einer Person, der du vertraust, oder schreib auf, was dich konkret belastet. Ein klarer Gedanke nach dem anderen ist oft hilfreicher als der Versuch, alles gleichzeitig zu lösen.",
+   "Du musst nicht so tun, als wäre alles leicht. Es ist in Ordnung, wenn dich etwas verletzt oder verunsichert. Gib dir Zeit, aber vergiss dabei nicht, dass du auch selbst Einfluss auf deine nächsten Schritte hast."
+  ],
+  [
+   "Du suchst Orientierung, und das ist ein guter Anfang. Nimm dir einen Moment und überlege, welche Möglichkeit langfristig zu deinen Werten und Bedürfnissen passt. Nicht jede schnelle Lösung ist auch die richtige Lösung für dich.",
+   "Eine positive Veränderung beginnt oft mit einem kleinen Schritt. Du musst nicht alles auf einmal verändern. Wähle eine Sache, die du konkret beeinflussen kannst, und beginne dort. Das kann dir wieder mehr Vertrauen in deine eigenen Fähigkeiten geben.",
+   "Versuche, Hoffnung und Realität miteinander zu verbinden. Du darfst dir etwas Gutes wünschen und gleichzeitig aufmerksam prüfen, ob die Umstände dazu passen. So bleibst du offen, ohne deine eigenen Bedürfnisse zu vergessen.",
+   "Wenn du eine Entscheidung treffen möchtest, frage dich nicht nur, wovor du Angst hast. Frage dich auch, was dir auf Dauer Ruhe, Respekt und Stabilität geben würde. Diese Perspektive kann dir bei der Wahl helfen."
+  ],
+  [
+   "Nimm deine eigenen Wünsche ernst. Du musst nicht jedem Menschen alles recht machen und darfst Grenzen setzen, wenn dir etwas nicht guttut. Eine gute Entscheidung sollte nicht nur andere zufriedenstellen, sondern auch mit deiner Würde und deinem Wohlbefinden vereinbar sein.",
+   "Gib dir die Möglichkeit, neu anzufangen, ohne deine bisherigen Erfahrungen zu vergessen. Was du erlebt hast, kann dir helfen, in Zukunft bewusster zu wählen. Aber es muss nicht bestimmen, was als Nächstes möglich ist.",
+   "Du darfst Schritt für Schritt vorgehen. Es ist nicht notwendig, heute alle Antworten zu kennen. Achte auf klare Tatsachen, höre auf deine Bedürfnisse und hole dir Unterstützung, wenn eine Situation zu schwer wird.",
+   "Bleib offen für positive Entwicklungen, aber verliere dich nicht in Erwartungen. Schau darauf, was wirklich geschieht, und entscheide dann bewusst. Du verdienst einen Weg, auf dem du dich respektiert und sicher fühlen kannst."
+  ]
+ ],
+ summaryStart:[
+  "Danke für deine Offenheit. Ich habe deine fünf Antworten berücksichtigt. Dabei wird deutlich, dass dich dieses Thema beschäftigt und du dir nicht einfach eine schnelle Antwort wünschst. Du möchtest deine Situation besser verstehen und einen Weg finden, der sich für dich richtig anfühlt.",
+  "Deine Antworten zeigen mehrere Seiten deiner persönlichen Lage. Du hast beschrieben, was dich bewegt, welche Fragen du hast und welche Art von Orientierung du suchst. Genau deshalb ist es wichtig, die Situation nicht nur aus einer einzigen Perspektive zu betrachten.",
+  "Du hast dir Zeit genommen, deine Gedanken in fünf Schritten zu beschreiben. Das ist wertvoll. Oft beginnt eine Veränderung damit, dass man ehrlich erkennt, was einen belastet und was man sich eigentlich wünscht."
+ ],
+ summaryAdvice:[
+  "Mein Rat an dich: Trenne das, was du sicher weißt, von dem, was du befürchtest oder hoffst. Gib dir Zeit, bevor du eine wichtige Entscheidung triffst. Achte auf ehrliches Verhalten, gegenseitigen Respekt und deine eigenen Grenzen.",
+  "Mein Rat an dich: Konzentriere dich zunächst auf den nächsten machbaren Schritt. Du musst nicht die ganze Zukunft planen. Überlege, welches Gespräch, welche Information oder welche Entscheidung dir jetzt wirklich weiterhelfen kann.",
+  "Mein Rat an dich: Sei freundlich zu dir selbst, aber bleib ehrlich. Hoffnung ist etwas Positives. Gleichzeitig solltest du darauf achten, ob eine Situation dir tatsächlich guttut und ob deine Bedürfnisse respektiert werden.",
+  "Mein Rat an dich: Lass dich nicht von Druck zu einer schnellen Entscheidung bringen. Sammle die Informationen, die dir fehlen, sprich offen mit den beteiligten Menschen und nimm deine eigenen Gefühle ernst."
+ ],
+ summaryEnd:[
+  "Vergiss nicht: Du bist nicht verpflichtet, alles heute zu lösen. Bleib ruhig, achte auf dich und gehe deinen Weg bewusst. Ich wünsche dir Klarheit, Kraft und viele positive Gedanken. – ELIAS SPIRIT",
+  "Du darfst an gute Möglichkeiten glauben und trotzdem mit beiden Füßen auf dem Boden bleiben. Jeder bewusste Schritt kann dir helfen, mehr Sicherheit zu gewinnen. Ich wünsche dir von Herzen alles Gute. – ELIAS SPIRIT",
+  "Nimm aus diesem Gespräch vor allem eines mit: Deine Gedanken und Bedürfnisse sind wichtig. Gib dir Zeit, vertraue nicht blind, aber verliere auch nicht deine Hoffnung. Ich wünsche dir Kraft und Zuversicht. – ELIAS SPIRIT"
+ ]
 },
 
-ar: {
-  subtitle: "محادثة شخصية مع إلياس",
-  welcomeTitle: "احكي مع إلياس",
-  welcomeText: "أوقات بيكون في أفكار وأسئلة جوّاتنا وما منعرف مع مين نحكي فيها. بلّش محادثتك مع إلياس، جاوب على خمس أسئلة بكبسة زر، وبعد كل جواب رح توصلك رسالة قصيرة.",
-  start: "بلّش المحادثة",
-  progress: "محادثتك",
-  question: "السؤال",
-  of: "من",
-  replyTitle: "إلياس عم يكتب …",
-  typing: "إلياس عم يكتب …",
-  next: "السؤال اللي بعده",
-  finish: "شوف الجواب",
-  finalTitle: "رسالتك من إلياس",
-  restart: "بلّش محادثة جديدة",
-  footer: "أوقات الإلهام ما بيجي فوراً.",
-  questions: [
-    [
-      "شو بدّك تخبر إلياس عن وضعك هلّق؟",
-      "أي فكرة عم تشغل بالك بهالفترة؟",
-      "شو في شي بقلبك من زمان وبدّك تحكي عنه؟",
-      "ليش قرّرت تحكي مع إلياس اليوم؟",
-      "شو بتحب تفضفض لإلياس؟",
-      "في شي ما قدرت تحكيه لحدا لهلّق؟",
-      "شو أول شي بتحب إلياس يعرفه عنك؟",
-      "أي موضوع حابب تناقشه مع إلياس؟",
-      "شو الشي اللي بدّك تطلّعه من قلبك؟",
-      "شو أهم سبب خلاك تبلّش هالمحادثة؟",
-      "أي موضوع شخصي بدّك تحكي عنه؟",
-      "شو الشي اللي تعبت من إنك تضلّ شايله لحالك؟"
-    ],
-    [
-      "شو السؤال اللي بدّك تسأله لإلياس عن هالموضوع؟",
-      "أي جواب عم تدوّر عليه أكتر شي؟",
-      "شو الشي اللي بدّك تفهمه بشكل أوضح؟",
-      "أي سؤال عم يرجع على بالك كل الوقت؟",
-      "شو بتحب تعرف عن وضعك الشخصي؟",
-      "أي حيرة بدّك تحكي فيها مع إلياس؟",
-      "شو بتحب تشوف من زاوية تانية؟",
-      "في سؤال ما تجرّأت تسأله قبل؟",
-      "شو لازم إلياس يعرف عن وضعك؟",
-      "أي جواب ممكن يساعدك هلّق؟",
-      "شو بدّك توضّح بخصوص هالموضوع؟",
-      "شو السؤال اللي بدّك تسأله بكل صراحة؟"
-    ],
-    [
-      "شو أصعب شي بهالموضوع بالنسبة إلك؟",
-      "شو أكتر شي عم يقلقك بوضعك؟",
-      "شو الشي اللي عم يكون صعب عليك هلّق؟",
-      "شو الشي اللي مش قادر تفهمه بتصرّف شخص معيّن؟",
-      "شو أكتر شي مخلّيك محتار؟",
-      "شو بدّك تغيّر بس مش عارف من وين تبلّش؟",
-      "شو أكتر شي عم يوقفك بمحلّك؟",
-      "أي جانب من وضعك الناس مش عم تفهمه؟",
-      "شو بتتمنّى الناس تفهم عنك؟",
-      "شو بيشغل بالك وقت تكون لحالك؟",
-      "شو الشي اللي ما بدّك تضلّ تهرب منّه؟",
-      "شو أكبر سؤال بعده بلا جواب عندك؟"
-    ],
-    [
-      "شو بتتمنّى تسمع من إلياس عن هالموضوع؟",
-      "أي نوع من الأجوبة بيريّحك؟",
-      "شو بتتمنّى تطلع من هالمحادثة؟",
-      "شو بتحب يصير أوضح عندك بعد هالحكي؟",
-      "أي وجهة نظر حاسس إنك ناقصك؟",
-      "شو نوع التوجيه اللي ممكن يساعدك؟",
-      "بأي موضوع بدّك رأي صريح؟",
-      "شو بتحب تشوف بهدوء ومن دون استعجال؟",
-      "شو لازم يكون موجود بجواب إلياس؟",
-      "أي فكرة ممكن تساعدك تاخد خطوتك الجاية؟",
-      "شو نوع الدعم اللي محتاجه هلّق؟",
-      "شو بتحب تاخد معك من هالمحادثة؟"
-    ],
-    [
-      "في شي بعد بدّك إلياس يعرفه قبل ما يجاوبك؟",
-      "شو بتحب تقول لإلياس بآخر المحادثة؟",
-      "شو لازم ينتبه إله إلياس بجوابه؟",
-      "أي فكرة ما بدّك تنفهم غلط؟",
-      "شو بتحب تتذكّر من هالمحادثة؟",
-      "شو مهم عندك قبل ما تخلص المحادثة؟",
-      "شو بعد بدّك تحكي عن مشاعرك؟",
-      "شو بتحب إلياس يفهم عن وضعك؟",
-      "شو أكتر شي محتاج تسمعه هلّق؟",
-      "شو بتحب تقول لحالك بعد هالمحادثة؟",
-      "أي أمل بتحب تشاركه مع إلياس؟",
-      "شو أهم شي بالنسبة إلك بالفترة الجاية؟"
-    ]
+ar:{
+ tagline:"محادثتك الشخصية",
+ welcomeTitle:"محادثة مع إلياس",
+ welcomeText:"أهلاً فيك بـ ELIAS SPIRIT. أوقات منحتاج نوقف شوي ونحكي عن اللي جوّاتنا ونشوف الأمور من زاوية جديدة. جاوب على خمس أسئلة. إلياس رح يقرأ أجوبتك ويفكّر بطريقة ممكن تساعدك تشوف وضعك بوضوح أكتر.",
+ start:"بلّش المحادثة",
+ eliasSub:"الشخص اللي عم تحكي معه",
+ recipient:"إلك",
+ online:"● المحادثة شغّالة",
+ progress:"محادثتك",
+ question:"السؤال",
+ of:"من",
+ replyHeader:"ELIAS SPIRIT · جواب إلياس إلك",
+ thinkingStatus:"إلياس عم يفكّر بجوابك",
+ next:"السؤال اللي بعده",
+ finish:"اقرأ الجواب النهائي",
+ resultTitle:"جوابك الشخصي",
+ resultIntro:"إلياس أخد أجوبتك الخمسة بعين الاعتبار.",
+ finalSub:"رسالتك الشخصية",
+ finalOnline:"● الجواب جاهز",
+ again:"بلّش محادثة جديدة",
+ footer:"أوقات الإلهام ما بيجي فوراً.",
+ thinking:[
+  "إلياس عم يقرأ جوابك بانتباه …",
+  "إلياس عم يفكّر بوضعك الشخصي …",
+  "إلياس عم يدوّر على أنسب طريقة ممكن تساعدك …"
+ ],
+ questions:[
+  [
+   "شو بدّك تخبر إلياس عن وضعك هلّق؟",
+   "أي موضوع شخصي حابب تحكي فيه اليوم؟",
+   "شو أكتر شي عم يشغل بالك بهالفترة؟",
+   "في شخص أو موقف بدّك تخبر إلياس عنه؟",
+   "شو في شي بقلبك من زمان؟",
+   "أي تغيير بحياتك عم تفكّر فيه هلّق؟"
   ],
-  answers: [
-    [
-      ["الموضوع عن وضعي الشخصي.", "بدّي إحكي عن شخص بحياتي.", "عندي قرار مهم لازم آخده.", "في شي مضايقني وبدّي إحكي عنه."],
-      ["عم فكّر كتير بالمستقبل.", "في شخص مش عم يطلع من بالي.", "مش عارف إذا عم تصرّف صح.", "بدّي وضوح وراحة بال."],
-      ["في شي بقلبي.", "الموضوع عن الثقة والصراحة.", "حاسس حالي لحالي بهالموضوع.", "بدّي إحكي بصراحة."],
-      ["محتاج رأي.", "عندي سؤال شخصي.", "بدّي رتّب أفكاري.", "بدّي شوف الموضوع من زاوية تانية."],
-      ["الموضوع كتير شخصي.", "بدّي إحكي عن مشاعري.", "عندي سؤال عن شخص.", "بدّي كون صريح." ]
-    ],
-    [
-      ["بدّي افهم كيف شوف الوضع.", "بدّي توجيه واضح.", "بدّي افهم الاحتمالات.", "بدّي شوف الموضوع بهدوء."],
-      ["بدّي افهم ليش هالموضوع مأثّر فيّي.", "بدّي رأي صريح.", "بدّي افهم شكوكي.", "بدّي فكرة جديدة."],
-      ["بدّي افهم شو ورا هالموضوع.", "بدّي وضوح عن الخطوة الجاية.", "بدّي افهم مشاعري.", "بدّي شوف الوضع من برّا."],
-      ["بدّي رأي مفتوح وصريح.", "بدّي اعرف شو ممكن يكون غايب عن بالي.", "بدّي وجهة نظر تانية.", "بدّي افهم سؤالي أكتر."],
-      ["بدّي توجيه.", "بدّي رتّب أفكاري.", "بدّي جواب صريح.", "بدّي اعرف على شو لازم انتبه."]
-    ],
-    [
-      ["عدم الوضوح كتير صعب عليّي.", "مش عارف مين فيّي وثق فيه.", "خايف آخد قرار غلط.", "حاسس إنو ما حدا فاهمني."],
-      ["عم فكّر كتير.", "ما عم لاقي جواب واضح.", "حاسس حالي واقف بمحلّي.", "مش عارف كيف كمّل."],
-      ["مش قادر قيّم الوضع.", "ناقصني الوضوح.", "عندي أسئلة كتيرة.", "بدّي غيّر شي بحياتي."],
-      ["في حكي بعده ما انحكى.", "تصرّف شخص معيّن عم يشغل بالي.", "صعب عليّي فسّر مشاعري.", "مش عارف شو لازم توقّع."],
-      ["عندي شكوك.", "ما بدّي استعجل.", "حاسس بقلق من جوّا.", "بدّي اعرف أي طريق مناسب."]
-    ],
-    [
-      ["رأي صريح وواضح.", "جواب هادي ومتفهم.", "وجهة نظر جديدة.", "فكرة فيّي فكّر فيها."],
-      ["بدّي افهم حالي أكتر.", "بدّي قيّم وضعي.", "بدّي شوف سؤالي بوضوح.", "بدّي رجّع ثقتي بحالي."],
-      ["بدّي وضوح.", "بدّي فكّر بالموضوع بصراحة.", "بدّي شوف الأمور بطريقة جديدة.", "بدّي رتّب أفكاري."],
-      ["جواب مفهوم.", "نظرة صريحة للموضوع.", "توجيه بيساعدني.", "شوية أمل وراحة بال."]
-    ],
-    [
-      ["الصراحة كتير مهمة عندي.", "ما بدّي تجاهل مشاعري.", "بدّي وضوح بطريقي.", "بدّي آخد الأمور على مهلي."],
-      ["بدّي جواب ياخد وضعي بعين الاعتبار.", "بدّي حسّ إنو حدا فهمني.", "بدّي أفكار جديدة.", "بدّي ضلّ منفتح."],
-      ["وضعي الشخصي مهم عندي.", "ما بدّي غصب شي يصير.", "بدّي انتبه لحالي.", "بتمنّى لاقي راحة بال."],
-      ["بدّي كمّل براس أهدى.", "بدّي أعطي حالي وقت.", "بدّي كون صريح مع حالي.", "بدّي اختار خطوتي الجاية بوعي."]
-    ]
+  [
+   "شو السؤال اللي بدّك تسأله لإلياس عن موضوعك؟",
+   "شو بتحب تفهم أكتر بهالموضوع؟",
+   "أي جواب عم تدوّر عليه هلّق؟",
+   "شو بتحب تعرف عن الشخص التاني أو موقفه؟",
+   "أي قرار بدّك تفهمه بشكل أوضح؟",
+   "شو أهم سؤال بعده ما لقيتله جواب؟"
   ],
-  short: [
-    [
-      "شكراً إنك عم تشارك إلياس هالشي. مهم تحكي عن وضعك بصراحة مع حالك.",
-      "واضح إنو هالفكرة واخدة حيّز من بالك. عطِ حالك وقت تفهمها بهدوء.",
-      "أوقات أول خطوة للوضوح هي إنك تحكي عن الشي اللي عم يزعجك.",
-      "مش ضروري تحلّ كل شي مرّة وحدة. منيح إنك عم تاخد أفكارك بجدّية."
-    ],
-    [
-      "سؤالك مهم وبيستاهل تفكير. دوّر على جواب مقنع إلك، مش بس جواب سريع.",
-      "مفهوم إنك بدّك وضوح. جرّب كمان تنتبه للأشياء اللي بتعرفها من هلّق.",
-      "مرات وجهة نظر جديدة بتساعدنا نفهم سؤالنا بطريقة أوضح.",
-      "من حقك تسأل وتدور على جواب. هيدا جزء من إنك تفهم وضعك."
-    ],
-    [
-      "واضح إنو في شي عم يشغل بالك من جوّا. خليك صبور مع حالك.",
-      "مش دايماً سهل نتعامل مع الحيرة. فيك تعطي حالك وقت.",
-      "جرّب تفرّق بين الشي اللي بتعرفه والشي اللي خايف يكون صحيح.",
-      "مش لازم تكبّت مشاعرك. حاول تسمعها وتفهمها بهدوء."
-    ],
-    [
-      "النظرة الصريحة للموضوع أحسن من قرار سريع ممكن تندم عليه.",
-      "خد من هالمحادثة الفكرة اللي بتحسّها قريبة من وضعك.",
-      "فيك تدرس أكتر من احتمال قبل ما تختار طريقك.",
-      "منيح تواجه حالك بهدوء ومن دون ما تضغط عليها."
-    ],
-    [
-      "شكراً على صراحتك. آخر أفكارك مهمة متل أول أفكارك.",
-      "ما تنسى إنو احتياجاتك إنت كمان مهمة.",
-      "فيك تمشي خطوة خطوة، ومش ضروري تقرّر كل شي اليوم.",
-      "خد وقتك وفكّر بالشي اللي عنجد مهم بالنسبة إلك."
-    ]
+  [
+   "شو أصعب شي عم تواجهه بهالموضوع؟",
+   "شو أكتر شي صعب عليك هلّق؟",
+   "أي حيرة بدّك تتخطّاها؟",
+   "شو الشي اللي حاسس إنك فاقده بوضعك الحالي؟",
+   "شو الشي اللي ما بدّك يضلّ يتكرّر معك؟",
+   "شو اللي عم يمنعك تاخد خطوة لقدّام؟"
   ],
-  summaryOpen: [
-    "شكراً إنك شاركت إلياس جزء من أفكارك. من أجوبتك الخمسة واضح إنو هالموضوع مهم بالنسبة إلك وعم ياخد من تفكيرك.",
-    "بهالمحادثة حكيت عن أكتر من جانب من وضعك الشخصي. منيح إنك عطيت حالك فرصة ترتّب أفكارك وتحكي عنها.",
-    "أجوبتك بتبيّن إنك مش عم تدوّر على جواب سريع وبس، إنت بدّك تفهم وضعك بشكل أوضح.",
-    "كنت صريح بهالمحادثة وحكيت عن اللي عم يحرّك مشاعرك والأسئلة اللي ببالك ونوع التوجيه اللي بتحتاجه."
+  [
+   "شو بتتمنّى من رأي إلياس؟",
+   "أي نوع من المساعدة بيفيدك هلّق؟",
+   "شو بتحب يصير أوضح عندك بعد هالمحادثة؟",
+   "أي احتمال بتحب تفكّر فيه؟",
+   "شو بتعتبره تطوّر إيجابي بالنسبة إلك؟",
+   "أي نوع من التوجيه عم تدوّر عليه؟"
   ],
-  summaryMiddle: [
-    "يمكن يساعدك تشوف الموضوع من أكتر من زاوية. حاول تفرّق بين الحقائق ومشاعرك والتوقعات اللي عندك.",
-    "يمكن يفيدك تقعد مع حالك شوي وتسأل: شو عنجد محتاج؟ وشو عم بتوقّع بس بسبب خوفي أو قلقي؟",
-    "انتبه للأشياء اللي بترتاح معها والأشياء اللي بترجع بتعملك حيرة. حدودك واحتياجاتك إلها قيمة.",
-    "مش ضروري تلاقي جواب نهائي هلّق. أوقات الخطوة الجاية بتوضح لما نعطي حالنا شوية وقت."
-  ],
-  summaryEnd: [
-    "إلياس بدّه يتركلك فكرة: ضلّ صريح مع حالك. اسمع لمشاعرك، بس كمان فكّر بعقلك. ما تاخد قرارات مهمة بسبب الخوف أو الضغط. خطوة خطوة فيك توصل لوضوح أكتر.",
-    "خد هالمحادثة كفرصة تشوف وضعك من مسافة وهدوء. مش مجبور تحلّ كل شي فوراً. انتبه لكرامتك وحدودك وللأشياء اللي عنجد مهمة إلك.",
-    "مرات أول خطوة مش إنك تلاقي الجواب النهائي، بل إنك تعرف شو هو السؤال الصح. عطِ حالك وقت وخليك منتبه لاحتياجاتك.",
-    "فيك تضلّ عندك أمل وبنفس الوقت تكون واقعي. انتبه لتصرّفات الناس الفعلية، مش بس للكلام أو للتوقعات. اختار خطوات بتناسبك وبتناسب وضعك."
+  [
+   "شو لازم إلياس ياخد بعين الاعتبار بجوابه الأخير؟",
+   "شو بعد بدّك تقول لإلياس؟",
+   "شو أهم شي بالنسبة إلك بطريقك الجايي؟",
+   "أي أمنية بعدها بقلبك؟",
+   "شو بتحب تاخد معك من هالمحادثة؟",
+   "شو لازم إلياس يفهم قبل ما يجاوبك؟"
   ]
+ ],
+ options:[
+  [
+   ["الموضوع عن مشاعري ووضعي الشخصي.","بدّي إحكي عن شخص معيّن.","عندي قرار مهم لازم آخده.","عم فكّر كتير بمستقبلي."],
+   ["عندي موضوع خاص.","الموضوع عن علاقة أو تعارف.","بدّي إحكي عن العيلة.","محتاج توجيه بفترة صعبة."],
+   ["في فكرة مش عم تتركني.","ناطر تغيير بحياتي.","حاسس إنو مش مفهوم عليّي.","بدّي غيّر شي بحياتي."],
+   ["تصرّف شخص عم يشغل بالي.","بدّي وضّح سؤال شخصي.","عندي شكوك وحيرة.","بدّي افهم وضعي أكتر."]
+  ],
+  [
+   ["بدّي اعرف كيف قيّم الوضع.","بدّي وجهة نظر صريحة.","بدّي افهم الأسباب أكتر.","محتاج وضوح لخطوتي الجاية."],
+   ["بدّي اعرف على شو انتبه.","بدّي افهم شكوكي.","بدّي افهم الاحتمالات.","بدّي رأي صريح ومفتوح."],
+   ["عم اسأل حالي كيف ممكن تكمل الأمور.","بدّي اعرف شو فيّي اعمل.","بدّي راجع توقعاتي.","بدّي شوف الموضوع بواقعية أكتر."]
+  ],
+  [
+   ["الحيرة وعدم الوضوح متعبيني.","مش عارف مين فيّي وثق فيه.","خايف آخد قرار غلط.","حاسس حالي لحالي بأفكاري."],
+   ["ما عم لاقي جواب واضح.","حاسس حالي واقف بمحلّي.","عم فكّر زيادة عن اللزوم.","مش عارف شو لازم توقّع."],
+   ["ناقصني الصراحة.","خايف انجرح أو انصدم.","ما بدّي اتوجّع مرة تانية.","بدّي لاقي راحة بال."]
+  ],
+  [
+   ["رأي صريح وواضح.","جواب هادي ومتفهم.","وجهة نظر جديدة.","أفكار عملية لخطوتي الجاية."],
+   ["بدّي افهم حالي أكتر.","بدّي رجّع ثقتي بحالي.","بدّي توجيه واضح.","بدّي رتّب أفكاري."],
+   ["محتاج شجاعة لقرار.","بدّي افهم وضعي بشكل أحسن.","بتمنّى يكون عندي أمل أكتر.","بدّي اعرف على شو انتبه."]
+  ],
+  [
+   ["الصراحة كتير مهمة عندي.","بدّي آخد مشاعري بجدّية.","بدّي وضوح وراحة بال.","ما بدّي استعجل."],
+   ["بدّي انتبه لحالي.","بدّي كمّل براس أهدى.","بدّي إحترم حدودي.","بدّي ضلّ منفتح على فرص جديدة."],
+   ["بدّي آخد قرار منيح.","ما بدّي الخوف يتحكّم فيّي.","بتمنّى بداية إيجابية.","بدّي كمّل خطوة خطوة."]
+  ]
+ ],
+ advice:[
+  [
+   "إنت حكيت عن شي مهم بالنسبة إلك. ما تصغّر من قيمة مشاعرك، وخد وضعك بجدّية. وبنفس الوقت حاول تشوف الظروف متل ما هي، مش بس من خلال الخوف أو القلق. هيك بتقدر تفكّر بهدوء أكتر.",
+   "إذا في شخص أو موضوع شخصي شاغل بالك، انتبه مش بس للكلام، كمان للتصرّفات. شوف إذا الأفعال بتتوافق مع الوعود. هالشي بيساعدك تفهم الوضع بشكل أوضح.",
+   "مش ضروري تاخد قرار بيوم وليلة. فكّر بالخيارات الموجودة قدّامك وبنتيجة كل خيار. لما ترتّب أفكارك، بتقدر تختار بثقة وهدوء أكتر.",
+   "إذا عم تفكّر كتير بالمستقبل، حاول تركّز كمان على الشي اللي فيك تعملو اليوم. الخطوات الصغيرة والواضحة أوقات بتعطي راحة أكتر من انتظار جواب كامل."
+  ],
+  [
+   "سؤالك بيبيّن إنك مش بدّك أي جواب وخلاص. بدّك تفهم وضعك عنجد. فرّق بين الشي اللي متأكد منّو والشي اللي عم تتوقّعو أو خايف منّو. هالفرق ممكن يعطيك وضوح كبير.",
+   "الرأي الصريح بيبلّش لما تشوف كل جوانب الموضوع. اسأل حالك: شو المعلومات اللي ناقصتني؟ شو فيّي أغيّر؟ وشو خارج عن سيطرتي؟ هيك بتعرف شو الخطوة المنطقية الجاية.",
+   "فيك ترجع تفكّر بسؤالك أكتر من مرة قبل ما تقرّر. أوقات لما نعطي حالنا مسافة ووقت، منقدر نشوف الأمور بطريقة مختلفة. ما تخلي حدا يضغط عليك لتقرّر بسرعة.",
+   "إذا الموضوع عن شخص تاني، ما تحاول تعرف أفكاره بس من خلال التخمين. الحكي الصريح والتصرّفات الفعلية بيقولوا أكتر من التفكير المستمر."
+  ],
+  [
+   "صعب كتير تكون بوضع ما فيه وضوح. بس الحيرة ما بتعني إنك بلا خيارات. بلّش بالشي اللي بإيدك: حدودك، قراراتك، والناس اللي بتختار تثق فيها.",
+   "إذا خايف تنصدم أو تنجرح، من حقك تكون حذر. انتبه إذا عم تنحترم وعم ينسمع رأيك. مش مجبور تقبل بكل شي بس كرمال ما تخسر شخص أو علاقة.",
+   "إذا أفكارك عم تدور بنفس الدائرة، جرّب توقف شوي. إحكي مع شخص بتوثق فيه أو اكتب شو تحديداً عم يزعجك. فكرة واضحة ورا فكرة أوضح أحسن من محاولة حلّ كل شي مرة وحدة.",
+   "مش لازم تبيّن إنو كل شي سهل إذا هو مش سهل. عادي تكون متضايق أو محتار. عطِ حالك وقت، بس تذكّر إنك كمان فيك تأثّر على الخطوات الجاية."
+  ],
+  [
+   "إنت عم تدوّر على توجيه، وهيدي بداية منيحة. فكّر أي خيار بيناسب قيمك واحتياجاتك على المدى الطويل. مش كل حل سريع بيكون الحل الأنسب إلك.",
+   "التغيير الإيجابي أوقات بيبلّش بخطوة صغيرة. مش ضروري تغيّر كل شي مرة وحدة. اختار شغلة فيك تتحكّم فيها وبلّش منها. هالشي ممكن يرجّعلك ثقتك بحالك.",
+   "خلي عندك أمل، وبنفس الوقت ضلّ واقعي. فيك تتمنّى شي حلو، بس كمان انتبه إذا الظروف بتدعمه. هيك بتضلّ منفتح من دون ما تنسى احتياجاتك.",
+   "لما بدّك تاخد قرار، ما تسأل حالك بس شو اللي بخوّفك. اسأل كمان شو اللي بيعطيك راحة واحترام واستقرار على المدى الطويل."
+  ],
+  [
+   "خد رغباتك بجدّية. مش مطلوب منك ترضي كل الناس، ومن حقك تحط حدود إذا شي مش عم يريحك. القرار الصح لازم يحترمك إنت كمان، مش بس يرضي غيرك.",
+   "فيك تبلّش من جديد من دون ما تنسى تجاربك القديمة. اللي مرقت فيه ممكن يساعدك تختار بوعي أكتر، بس مش لازم يحدّد كل شي رح يصير معك لقدّام.",
+   "خد الأمور خطوة خطوة. مش مطلوب تعرف كل الأجوبة اليوم. انتبه للحقائق، اسمع لاحتياجاتك، واطلب مساعدة من شخص بتوثق فيه إذا الموضوع صار تقيل عليك.",
+   "ضلّ منفتح على الأشياء الإيجابية، بس ما تضيع بالتوقعات. شوف شو عم يصير فعلياً، وبعدها قرّر بوعي. بتستاهل طريق فيه احترام وراحة وأمان."
+  ]
+ ],
+ summaryStart:[
+  "شكراً على صراحتك. أخدت أجوبتك الخمسة بعين الاعتبار. واضح إنو هالموضوع عم يشغل بالك، وإنك مش بس بدّك جواب سريع. إنت بدّك تفهم وضعك وتلاقي طريق بتحسّ إنو مناسب إلك.",
+  "أجوبتك بتبيّن أكتر من جانب من وضعك الشخصي. حكيت عن اللي عم يحرّك مشاعرك، والأسئلة اللي عندك، ونوع التوجيه اللي بتحتاجه. كرمال هيك مهم ما نشوف الموضوع من زاوية وحدة بس.",
+  "عطيت حالك وقت ترتّب أفكارك وتحكي عنها بخمس خطوات. وهيدا شي مهم. أوقات التغيير بيبلّش لما نفهم شو عم يزعجنا وشو عنجد بدنا."
+ ],
+ summaryAdvice:[
+  "نصيحتي إلك: فرّق بين الشي اللي بتعرفه أكيد والشي اللي خايف منّو أو عم تتمنّاه. عطِ حالك وقت قبل أي قرار مهم. انتبه للصراحة والاحترام وحدودك الشخصية.",
+  "نصيحتي إلك: ركّز أول شي على الخطوة الصغيرة اللي فيك تعملها. مش مطلوب تخطّط لكل المستقبل. فكّر أي حكي أو معلومة أو قرار ممكن يساعدك هلّق.",
+  "نصيحتي إلك: كون لطيف مع حالك، بس كمان صريح معها. الأمل شي حلو، بس انتبه إذا الوضع فعلاً عم يناسبك وإذا احتياجاتك عم تنحترم.",
+  "نصيحتي إلك: ما تخلي الضغط يفرض عليك قرار سريع. اجمع المعلومات اللي ناقصتك، إحكي بصراحة مع الأشخاص المعنيين، وخد مشاعرك بجدّية."
+ ],
+ summaryEnd:[
+  "تذكّر: مش مطلوب منك تحلّ كل شي اليوم. خليك هادي، انتبه لحالك، وكفّي طريقك بوعي. بتمنّالك الوضوح والقوة وأيام فيها أشياء إيجابية. – ELIAS SPIRIT",
+  "فيك تؤمن بالاحتمالات الحلوة وتضلّ واقعي بنفس الوقت. كل خطوة واعية ممكن تساعدك تحسّ بأمان أكتر. من قلبي بتمنّالك كل الخير. – ELIAS SPIRIT",
+  "خد من هالمحادثة فكرة وحدة: أفكارك واحتياجاتك مهمّة. عطِ حالك وقت، ما تثق بشكل أعمى، وبنفس الوقت ما تخسر الأمل. بتمنّالك القوة وراحة البال. – ELIAS SPIRIT"
+ ]
 }
 };
 
-let language = "de";
-let step = 0;
-let selectedQuestions = [];
-let chosenAnswers = [];
-let chosenReplies = [];
-let locked = false;
+let lang="de";
+let step=0;
+let questions=[];
+let selected=[];
+let shortReplies=[];
+let locked=false;
+let writingTimer=null;
 
-const $ = id => document.getElementById(id);
+const el=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-function randomInt(max) {
-  return Math.floor(Math.random() * max);
-}
+function setLanguage(value){
+  lang=value;
+  const d=translations[lang];
+  document.documentElement.lang=lang;
+  el("page").classList.toggle("arabic",lang==="ar");
+  el("deBtn").classList.toggle("active",lang==="de");
+  el("arBtn").classList.toggle("active",lang==="ar");
 
-function pick(array) {
-  return array[randomInt(array.length)];
-}
+  el("tagline").textContent=d.tagline;
+  el("welcomeTitle").textContent=d.welcomeTitle;
+  el("welcomeText").textContent=d.welcomeText;
+  el("startButton").textContent=d.start;
+  el("eliasSub").textContent=d.eliasSub;
+  el("recipientName").textContent=d.recipient;
+  el("onlineText").textContent=d.online;
+  el("progressLabel").textContent=d.progress;
+  el("replyHeader").textContent=d.replyHeader;
+  el("thinkingStatus").textContent=d.thinkingStatus;
+  el("nextButton").textContent=d.next;
+  el("resultTitle").textContent=d.resultTitle;
+  el("resultIntro").textContent=d.resultIntro;
+  el("finalSub").textContent=d.finalSub;
+  el("finalRecipient").textContent=d.recipient;
+  el("finalOnline").textContent=d.finalOnline;
+  el("againButton").textContent=d.again;
+  el("footerDE").textContent=lang==="de"?d.footer:"";
+  el("footerAR").textContent="أوقات الإلهام ما بيجي فوراً.";
 
-function setLanguage(lang) {
-  language = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  $("page").classList.toggle("arabic", lang === "ar");
-
-  $("deBtn").classList.toggle("active", lang === "de");
-  $("arBtn").classList.toggle("active", lang === "ar");
-
-  const d = DATA[lang];
-
-  $("subtitle").textContent = d.subtitle;
-  $("welcomeTitle").textContent = d.welcomeTitle;
-  $("welcomeText").textContent = d.welcomeText;
-  $("startBtn").textContent = d.start;
-  $("progressLabel").textContent = d.progress;
-  $("replyTitle").textContent = d.replyTitle;
-  $("typing").textContent = d.typing;
-  $("nextBtn").textContent = d.next;
-  $("finalTitle").textContent = d.finalTitle;
-  $("restartBtn").textContent = d.restart;
-  $("footerText").textContent = lang === "de" ? d.footer : "";
-  $("footerArabic").textContent = lang === "ar" ? d.footer : "أوقات الإلهام ما بيجي فوراً.";
-
-  if (!$("chat").classList.contains("hidden") && step < 5) {
-    renderQuestion();
+  if(!el("chat").classList.contains("hidden") && step<5){
+    showQuestion();
   }
 }
 
-function startChat() {
-  step = 0;
-  locked = false;
-  chosenAnswers = [];
-  chosenReplies = [];
+function startChat(){
+  if(writingTimer)clearTimeout(writingTimer);
+  step=0;
+  selected=[];
+  shortReplies=[];
+  locked=false;
 
-  const d = DATA[language];
+  const d=translations[lang];
+  questions=d.questions.map(pool=>pick(pool));
 
-  // Pro Gespräch fünf verschiedene Fragen aus fünf Themen-Pools auswählen.
-  selectedQuestions = d.questions.map(pool => {
-    return pick(pool);
-  });
-
-  $("welcome").classList.add("hidden");
-  $("result").classList.add("hidden");
-  $("chat").classList.remove("hidden");
-
-  renderQuestion();
+  el("welcome").classList.add("hidden");
+  el("result").classList.add("hidden");
+  el("chat").classList.remove("hidden");
+  showQuestion();
 }
 
-function renderQuestion() {
-  locked = false;
+function showQuestion(){
+  locked=false;
+  const d=translations[lang];
+  el("counter").textContent=(step+1)+" / 5";
+  el("progressFill").style.width=(step*20)+"%";
+  el("questionNumber").textContent=d.question+" "+(step+1)+" "+d.of+" 5";
+  el("question").textContent=questions[step];
 
-  const d = DATA[language];
-  const q = selectedQuestions[step];
+  el("answers").innerHTML="";
+  el("thinking").style.display="none";
+  el("reply").style.display="none";
+  el("nextWrap").style.display="none";
 
-  $("progressCount").textContent = `${step + 1} / 5`;
-  $("progressFill").style.width = `${step * 20}%`;
-  $("questionNumber").textContent =
-    `${d.question} ${step + 1} ${d.of} 5`;
+  // كل سؤال بيعرض أربع اختيارات من مجموعة متنوّعة.
+  const optionPool=d.options[step];
+  const options=pick(optionPool).slice().sort(()=>Math.random()-.5);
 
-  $("question").textContent = q;
-  $("reply").style.display = "none";
-  $("nextArea").style.display = "none";
-
-  const answerPool = d.answers[step];
-  const answerSet = pick(answerPool);
-
-  const container = $("answers");
-  container.innerHTML = "";
-
-  // Antworten werden bei jeder Frage neu gemischt.
-  const shuffled = [...answerSet].sort(() => Math.random() - .5);
-
-  shuffled.forEach((answer, index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    button.textContent = answer;
-    button.onclick = () => selectAnswer(answer, index);
-    container.appendChild(button);
+  options.forEach((text,index)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.textContent=text;
+    b.addEventListener("click",()=>chooseAnswer(text,b));
+    el("answers").appendChild(b);
   });
 }
 
-function selectAnswer(answer, answerIndex) {
-  if (locked) return;
-  locked = true;
+function chooseAnswer(answer,button){
+  if(locked)return;
+  locked=true;
 
-  const d = DATA[language];
-
-  document.querySelectorAll(".answer").forEach(button => {
-    button.disabled = true;
+  selected.push({
+    question:questions[step],
+    answer:answer,
+    stage:step
   });
 
-  chosenAnswers.push(answer);
+  document.querySelectorAll(".answer").forEach(b=>{
+    b.disabled=true;
+  });
+  button.classList.add("selected");
 
-  const reply = pick(d.short[step]);
-  chosenReplies.push(reply);
+  el("thinking").style.display="block";
+  el("reply").style.display="none";
+  el("nextWrap").style.display="none";
 
-  $("replyText").textContent = reply;
-  $("reply").style.display = "block";
+  const d=translations[lang];
+  const messages=d.thinking;
+  let index=0;
 
-  $("progressFill").style.width = `${(step + 1) * 20}%`;
+  el("thinkingMessage").textContent=messages[0];
 
-  $("nextBtn").textContent =
-    step === 4 ? d.finish : d.next;
+  // Schreibanimation mit mehreren sichtbaren Phasen.
+  const showNextMessage=()=>{
+    index++;
+    if(index<messages.length){
+      el("thinkingMessage").textContent=messages[index];
+      writingTimer=setTimeout(showNextMessage,1050);
+    }else{
+      writingTimer=setTimeout(showReply,650);
+    }
+  };
 
-  $("nextArea").style.display = "block";
+  writingTimer=setTimeout(showNextMessage,1000);
 }
 
-function nextStep() {
-  if (!locked) return;
+function showReply(){
+  const d=translations[lang];
+  const answer=selected[step].answer;
+  const reply=makePersonalReply(step,answer);
+
+  shortReplies.push(reply);
+  el("thinking").style.display="none";
+  el("replyText").textContent=reply;
+  el("reply").style.display="block";
+
+  el("progressFill").style.width=((step+1)*20)+"%";
+  el("nextButton").textContent=step===4?d.finish:d.next;
+  el("nextWrap").style.display="block";
+}
+
+function makePersonalReply(stage,answer){
+  const d=translations[lang];
+  const specific=d.advice[stage];
+
+  // Die Antwort greift die tatsächliche Auswahl auf.
+  const opening=lang==="de"
+    ? "Du hast geschrieben: „"+answer+"“\n\n"
+    : "إنت قلت: «"+answer+"»\n\n";
+
+  const context=pick(specific);
+  const encouragement=lang==="de"
+    ? "\n\nDenk daran: Du darfst dir Zeit nehmen. Du musst nicht alles allein und sofort lösen."
+    : "\n\nتذكّر: فيك تعطي حالك وقت. مش مطلوب منك تحلّ كل شي لحالك وبسرعة.";
+
+  return opening+context+encouragement;
+}
+
+function nextStep(){
+  if(!locked)return;
+  if(writingTimer)clearTimeout(writingTimer);
 
   step++;
-
-  if (step < 5) {
-    renderQuestion();
-  } else {
-    showFinalAnswer();
+  if(step<5){
+    showQuestion();
+  }else{
+    showFinal();
   }
 }
 
-function showFinalAnswer() {
-  const d = DATA[language];
+function showFinal(){
+  const d=translations[lang];
+  el("chat").classList.add("hidden");
+  el("result").classList.remove("hidden");
 
-  $("chat").classList.add("hidden");
-  $("result").classList.remove("hidden");
+  const intro=pick(d.summaryStart);
+  const advice=pick(d.summaryAdvice);
+  const ending=pick(d.summaryEnd);
 
-  $("typing").textContent = d.typing;
+  const headings=lang==="de"
+    ? ["DEIN ERSTES ANLIEGEN","DEINE WICHTIGE FRAGE","WAS DICH BELASTET","WAS DU DIR WÜNSCHST","DEIN LETZTER GEDANKE"]
+    : ["موضوعك الأساسي","سؤالك المهم","الشي اللي مضايقك","شو بتتمنّى","آخر فكرة عندك"];
 
-  const open = pick(d.summaryOpen);
-  const middle = pick(d.summaryMiddle);
-  const end = pick(d.summaryEnd);
+  let text=intro+"\n\n";
 
-  const questionLabels = language === "de"
-    ? ["Dein Anliegen", "Deine Frage", "Was dich beschäftigt", "Was du dir wünschst", "Dein letzter Gedanke"]
-    : ["موضوعك", "سؤالك", "الشي اللي شاغل بالك", "شو بتتمنّى", "آخر فكرة شاركتها"];
-
-  let summary = open + "\n\n";
-
-  for (let i = 0; i < 5; i++) {
-    summary += questionLabels[i] + ":\n";
-    summary += chosenAnswers[i] + "\n\n";
+  for(let i=0;i<5;i++){
+    text+=headings[i]+"\n";
+    text+=selected[i].answer+"\n\n";
   }
 
-  summary += middle + "\n\n";
-  summary += end;
+  text+="────────────────────\n\n";
+  text+=advice+"\n\n";
+  text+=ending;
 
-  $("finalText").textContent = summary;
+  el("summary").textContent=text;
 }
 
-// Beim Laden der Seite ist Deutsch ausgewählt.
+// Die Sprache wird beim Start auf Deutsch gesetzt.
 setLanguage("de");
 </script>
 </body>
